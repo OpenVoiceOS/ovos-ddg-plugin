@@ -1,5 +1,10 @@
-hvem var {keyword}s ph.d.-studerende
-hvem vejledte {keyword} i ph.d.-arbejde
-hvem tog en doktorgrad under {keyword}
-{keyword} (ph.d.-studerende|vejledte studerende|doktorander)
-hvilke forskere blev vejledt af {keyword}
+hvem var {person}s ph.d.-studerende
+hvem vejledte {person}
+hvem studerede under {person}
+hvem tog en doktorgrad under {person}
+{person}s (ph.d.-studerende|doktorander)
+hvilke forskere blev vejledt af {person}
+hvem var {person} vejleder for
+hvilke ph.d.-studerende havde {person}
+hvem var {person} ph.d.-vejleder for
+nævn {person}s ph.d.-studerende

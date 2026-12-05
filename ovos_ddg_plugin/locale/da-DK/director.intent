@@ -5,3 +5,7 @@ hvem stod bag {movie}
 hvem er filminstruktøren for {movie}
 hvem lavede filmen {movie}
 {movie} regissør
+{movie}s instruktør
+{movie}s regissør
+hvem har instrueret {movie}
+hvem var instruktør på {movie}
