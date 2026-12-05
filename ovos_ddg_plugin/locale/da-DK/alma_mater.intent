@@ -1,1 +1,8 @@
-hvad er {keyword} alma mater
+hvad er {person}s alma mater
+hvor gik {person} på universitetet
+hvilket (universitet|college) gik {person} på
+hvor blev {person} uddannet
+hvor tog {person} sin eksamen
+{person}s alma mater
+{person}s (universitet|uddannelsessted)
+hvilken skole gik {person} på

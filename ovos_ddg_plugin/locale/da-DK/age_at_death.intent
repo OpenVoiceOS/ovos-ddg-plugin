@@ -1,3 +1,9 @@
-hvor gammel var {keyword} den dag (han|hun) døde
-hvor gammel var {keyword} ved hans død
-hvor gammel var {keyword} ​​da (han|hun) døde
+hvor gammel var {person} da (han|hun|de) døde
+hvor gammel blev {person}
+hvor gammel var {person} ved sin død
+hvor gammel var {person} den dag (han|hun|de) døde
+hvilken alder døde {person} i
+i hvilken alder døde {person}
+{person}s alder ved døden
+hvor mange år blev {person}
+hvor gammel var {person} da (han|hun|de) gik bort

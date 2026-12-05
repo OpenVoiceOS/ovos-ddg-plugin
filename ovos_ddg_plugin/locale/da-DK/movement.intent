@@ -1,5 +1,7 @@
-hvilken (kunstnerisk|videnskabelig|filosofisk) bevægelse var {keyword} tilknyttet
-hvilken bevægelse tilhørte {keyword}
-hvilken tankestrøm er {keyword} en del af
-{keyword} (kunstnerisk|intellektuel|filosofisk) bevægelse
-hvilken stil repræsenterer {keyword}
+hvilken (kunstnerisk|videnskabelig|filosofisk|litterær) bevægelse var {person} tilknyttet
+hvilken bevægelse tilhørte {person}
+hvilken retning tilhørte {person}
+hvilken tankeretning er {person} en del af
+{person}s (kunstneriske|intellektuelle|filosofiske) bevægelse
+hvilken stil repræsenterer {person}
+hvilken bevægelse repræsenterer {person}
