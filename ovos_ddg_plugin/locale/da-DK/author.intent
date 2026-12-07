@@ -5,3 +5,6 @@ hvem forfattede {book}
 hvem har skrevet bogen {book}
 hvem er ophavsmanden til {book}
 {book} skrevet af hvem
+{book}s forfatter
+hvem er forfatter til {book}
+hvem står bag bogen {book}

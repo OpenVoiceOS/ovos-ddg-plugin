@@ -1,5 +1,9 @@
-hvem er {keyword}s mor
-hvem var {keyword}s mor
-hvad hedder {keyword}s mor
-{keyword} (mor|moder)
-hvem er mor til {keyword}
+hvem er {person}s mor
+hvem var {person}s mor
+hvem er mor til {person}
+hvad hedder {person}s mor
+{person}s (mor|moder)
+hvem fødte {person}
+fortæl mig hvem {person}s mor er
+hvad hed {person}s mor
+hvem var mor til {person}

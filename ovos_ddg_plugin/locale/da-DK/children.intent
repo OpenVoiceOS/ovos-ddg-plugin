@@ -1,1 +1,9 @@
-hvor mange børn (har|har) {keyword} har
+hvor mange børn (har|havde) {person}
+har {person} børn
+havde {person} (nogen|) børn
+{person}s børn
+hvem er {person}s børn
+hvad hedder {person}s børn
+fortæl mig om {person}s børn
+hvor mange (sønner og døtre|unger) har {person}
+antal børn {person} har

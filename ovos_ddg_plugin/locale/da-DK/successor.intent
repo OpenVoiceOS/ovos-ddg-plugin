@@ -1,5 +1,8 @@
-hvem afløste {keyword}
-hvem var {keyword}s efterfølger
-hvem fik (stillingen|tronen|posten) efter {keyword}
-hvem tog over fra {keyword}
-hvem fulgte efter {keyword}
+hvem afløste {person}
+hvem efterfulgte {person}
+hvem kom efter {person}
+hvem var {person}s efterfølger
+{person}s efterfølger
+hvem fik (stillingen|tronen|posten) efter {person}
+hvem tog over efter {person}
+hvem fulgte efter {person}

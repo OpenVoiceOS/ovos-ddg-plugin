@@ -5,3 +5,6 @@ hvem er {team} nuværende træner
 hvem er manager for {team}
 {team} træner navn
 hvem er ansvarlig for {team} træning
+{team}s cheftræner
+hvem er {team}s nuværende træner
+{team}s træner navn
