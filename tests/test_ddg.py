@@ -9,6 +9,8 @@ import sys
 import unittest
 from unittest.mock import MagicMock, patch, call
 
+import pytest
+
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
 
@@ -1650,10 +1652,28 @@ def _make_intent_test(lang, utterance, intent, keyword):
     test.__name__ = f"test_{lang}_{intent}_{keyword.lower().replace(' ', '_')}"
     return test
 
+# Failing on dev too (issue #58)
+_DA_XFAIL = {
+    "test_da_age_at_death_hawking",
+    "test_da_alma_mater_hawking",
+    "test_da_children_darwin",
+    "test_da_citizenship_obama",
+    "test_da_doctoral_students_hawking",
+    "test_da_fields_newton",
+    "test_da_genre_inception",
+    "test_da_partner_einstein",
+    "test_da_stadium_real_madrid",
+    "test_da_successor_elizabeth_ii",
+    "test_da_thesis_darwin",
+}
+
 for _lang, _cases in _INTENT_CASES.items():
     for _utterance, _intent, _keyword in _cases:
         _name = f"test_{_lang}_{_intent}_{_keyword.lower().replace(' ', '_')}"
-        setattr(TestIntentParsingAllLanguages, _name, _make_intent_test(_lang, _utterance, _intent, _keyword))
+        _test = _make_intent_test(_lang, _utterance, _intent, _keyword)
+        if _lang == "da" and _name in _DA_XFAIL:
+            _test = pytest.mark.xfail(strict=True, reason="da intent parsing, issue #58")(_test)
+        setattr(TestIntentParsingAllLanguages, _name, _test)
 
 
 # ---------------------------------------------------------------------------

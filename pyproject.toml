@@ -12,7 +12,7 @@ authors = [
     {name = "JarbasAi", email = "jarbasai@mailfence.com"}
 ]
 keywords = ["ovos", "plugin", "duckduckgo", "ddg", "search"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "ovos-utils>=0.7.0,<1.0.0",
     "ovos-plugin-manager>=2.11.1a1",
