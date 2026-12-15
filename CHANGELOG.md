@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.7a2](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.7a2) (2026-12-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.7a1...1.1.7a2)
+
+**Merged pull requests:**
+
+- refactor: call numtag and chronologia directly [\#57](https://github.com/OpenVoiceOS/ovos-ddg-plugin/pull/57) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- translate\(da-DK\): fix slots and extend intents [\#56](https://github.com/OpenVoiceOS/ovos-ddg-plugin/pull/56) ([andlo](https://github.com/andlo))
+
 ## [1.1.7a1](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.7a1) (2026-11-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.6a1...1.1.7a1)
