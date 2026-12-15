@@ -14,6 +14,7 @@ import os.path
 from typing import Optional, List, Tuple, Dict, Any, Union
 
 import requests
+from chronologia import spoken
 from langcodes import closest_match
 from ovos_bus_client import MessageBusClient
 from ovos_config import Configuration
@@ -298,7 +299,7 @@ class DuckDuckGoRetrievalEngine(RetrievalEngine):
     def get_infobox(self, query: str, lang: Optional[str] = None) -> Tuple[Dict[str, Any], List[str]]:
         """Return structured infobox data for *query*.
 
-        Date fields (``born``, ``died``) are formatted via ``ovos-date-parser``
+        Date fields (``born``, ``died``) are formatted via ``chronologia``
         into a natural-language string for *lang*.
 
         Args:
@@ -322,10 +323,15 @@ class DuckDuckGoRetrievalEngine(RetrievalEngine):
             v = entry["value"]
             try:
                 if k in ("born", "died") and isinstance(v, dict) and "time" in v:
-                    # ovos_date_parser takes seconds to import; only dates need it
-                    from ovos_date_parser import nice_date
                     dt = datetime.datetime.strptime(v["time"], "+%Y-%m-%dT%H:%M:%SZ")
-                    infobox[k] = nice_date(dt, lang=lang)
+                    if spoken.writes(lang):
+                        infobox[k] = spoken.spoken_date(lang, day=dt.day, month=dt.month, year=dt.year,
+                                                        weekday=dt.weekday(), standalone=True)
+                    else:
+                        # TODO chronologia: a writer for the languages it does not write yet
+                        # ovos_date_parser takes seconds to import; only these dates need it
+                        from ovos_date_parser import nice_date
+                        infobox[k] = nice_date(dt, lang=lang)
                 else:
                     infobox[k] = v
             except Exception:
