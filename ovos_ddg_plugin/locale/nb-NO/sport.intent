@@ -1,0 +1,4 @@
+hvilken sport (driver|spiller) {person}
+{person}s (sport|idrett)
+innenfor hvilken sport er {person} aktiv
+hva spiller {person}
