@@ -1,0 +1,10 @@
+när föddes {person}
+när är {person} född
+när fyller {person} år
+vad är {person}s födelsedatum
+{person}s (födelsedatum|födelsedag|födelseort)
+(vilket|i vilket) år föddes {person}
+var föddes {person}
+var är {person} född
+i vilken (stad|land) föddes {person}
+berätta när {person} föddes

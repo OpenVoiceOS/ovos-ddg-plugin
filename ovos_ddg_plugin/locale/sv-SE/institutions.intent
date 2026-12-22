@@ -1,0 +1,6 @@
+var arbetade {person}
+var undervisade {person}
+var forskade {person}
+vilka institutioner var {person} knuten till
+vid vilket (universitet|institut) arbetade {person}
+{person}s (akademiska|vetenskapliga) institutioner

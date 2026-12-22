@@ -1,0 +1,5 @@
+när (öppnades|invigdes|byggdes|färdigställdes) {place}
+{place}s (öppningsdatum|invigningsdatum)
+när öppnade {place}
+vilket år invigdes {place}
+när stod {place} klart
