@@ -1,6 +1,8 @@
-hvor arbejdede {keyword}
-hvor underviste {keyword}
-hvilke institutioner var {keyword} tilknyttet
-hvor forskte {keyword}
-hvilke (universiteter|institutioner) var {keyword} forbundet med
-{keyword} (akademiske|videnskabelige) institutioner
+hvor arbejdede {person}
+hvor underviste {person}
+hvor forskede {person}
+hvilke institutioner var {person} tilknyttet
+hvilket (universitet|institut) arbejdede {person} på
+hvilke (universiteter|institutioner) var {person} forbundet med
+{person}s (akademiske|videnskabelige) institutioner
+hvor har {person} været ansat

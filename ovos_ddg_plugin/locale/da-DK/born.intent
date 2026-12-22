@@ -1,3 +1,15 @@
-hvornår blev {keyword} født
-hvornår er {keyword} (fødselsdag|fødselsdag|fødselsdag)
-{keyword} (dag|dato) for fødsel
+hvornår blev {person} født
+hvornår er {person} født
+hvornår har {person} fødselsdag
+hvad er {person}s fødselsdato
+{person}s fødselsdato
+{person}s fødselsdag
+hvilket år blev {person} født
+i hvilket år blev {person} født
+hvor blev {person} født
+hvor er {person} født
+i hvilken (by|land) blev {person} født
+{person}s fødested
+hvad er {person}s fødested
+fortæl mig hvornår {person} blev født
+hvor er {person}s født

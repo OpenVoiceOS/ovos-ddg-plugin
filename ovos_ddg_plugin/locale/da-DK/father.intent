@@ -1,5 +1,10 @@
-hvem er {keyword}s far
-hvem var {keyword}s far
-hvad hedder {keyword}s far
-{keyword} (far|fader)
-hvem er far til {keyword}
+hvem er {person}s far
+hvem var {person}s far
+hvem er far til {person}
+hvad hedder {person}s far
+{person}s (far|fader)
+fortæl mig hvem {person}s far er
+hvad hed {person}s far
+fortæl mig hvem der var far til {person}
+hvem var far til {person}
+hvem er {person}s fader

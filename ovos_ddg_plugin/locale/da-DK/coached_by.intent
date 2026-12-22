@@ -1,2 +1,11 @@
 hvem træner {person}
-{person} træner
+hvem trænede {person}
+hvem er {person}s træner
+hvem var {person}s træner
+{person}s træner
+hvem (vejledte|underviste) {person}
+hvem er træner for {person}
+hvem er {person}s nuværende træner
+hvem har trænet {team}
+hvem er {team}s nuværende træner
+{team}s træner

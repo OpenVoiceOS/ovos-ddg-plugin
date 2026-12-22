@@ -309,7 +309,8 @@ All keys are optional and read from the OVOS plugin config block for `ovos-ddg-p
 ## Related projects
 
 - [OpenVoiceOS/padacioso](https://github.com/OpenVoiceOS/padacioso) — the intent matcher this plugin uses to detect infobox field questions.
-- [OpenVoiceOS/ovos-date-parser](https://github.com/OpenVoiceOS/ovos-date-parser) — formats infobox date fields in the requested language.
+- [TigreGotico/chronologia](https://github.com/TigreGotico/chronologia) — formats infobox date fields in the requested language.
+- [OpenVoiceOS/ovos-date-parser](https://github.com/OpenVoiceOS/ovos-date-parser) — formats infobox date fields in a language that chronologia does not write.
 - [TigreGotico/RAKEkeywords](https://github.com/TigreGotico/RAKEkeywords) — the package that provides the `ovos-rake-keyword-extractor` plugin. It is the default keyword extractor plugin, used as a fallback when a direct query returns no result.
 
 ---

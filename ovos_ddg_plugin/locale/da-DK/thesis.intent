@@ -1,1 +1,6 @@
-hvad er {keyword} specialeemne
+hvad handlede {person}s (afhandling|disputats|speciale) om
+{person}s (afhandling|disputats|speciale)
+hvad skrev {person} sin (afhandling|disputats) om
+hvad er titlen på {person}s afhandling
+{person}s doktorafhandling
+hvad er emnet for {person}s afhandling

@@ -1,5 +1,7 @@
-hvilken religion (praktiserer|praktiserede) {keyword}
-hvad er {keyword}s religion
-hvilken tro tilhører {keyword}
-{keyword} (religion|tro|konfession)
-er {keyword} (troende|religiøs)
+hvilken religion (har|havde) {person}
+hvilken religion (praktiserer|praktiserede) {person}
+hvad er {person}s religion
+hvilken tro (har|havde) {person}
+{person}s (religion|tro)
+er {person} (troende|religiøs)
+hvilken kirke tilhører {person}

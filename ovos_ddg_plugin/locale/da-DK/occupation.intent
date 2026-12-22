@@ -1,5 +1,9 @@
-hvad er {keyword}s (erhverv|profession|beskæftigelse)
-hvad lavede {keyword}
-hvad var {keyword}s (yrke|profession)
-inden for hvilken branche arbejdede {keyword}
-{keyword} (erhverv|karriere|profession)
+hvad er {person}s (job|erhverv|beskæftigelse)
+hvad var {person}s (job|erhverv)
+hvad laver {person}
+hvad lavede {person}
+hvad arbejder {person} med
+hvad arbejdede {person} med
+{person}s (erhverv|karriere|job)
+hvilken slags arbejde lavede {person}
+inden for hvilken branche arbejdede {person}

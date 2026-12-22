@@ -1,5 +1,7 @@
-hvilke priser (vandt|modtog) {person}
-hvilke (hæderspriser|udmærkelser) fik {person}
-{person} (priser|udmærkelser|hædersbeviser)
+hvilke priser (vandt|modtog|fik) {person}
+hvilke (udmærkelser|æresbevisninger) fik {person}
+{person}s (priser|udmærkelser|hædersbevisninger)
 har {person} vundet nogen priser
+har {person} vundet (nobelprisen|en oscar|en pris)
 hvilke æresbevisninger modtog {person}
+hvilken anerkendelse har {person} fået

@@ -1,3 +1,10 @@
-hvornår døde {keyword}
-hvornår var {keyword} død
-{keyword} (dag|dato) for død
+hvornår døde {person}
+hvornår er {person} død
+hvornår gik {person} bort
+hvilket år døde {person}
+hvilken dato døde {person}
+hvad er {person}s dødsdato
+{person}s dødsdato
+{person}s dødsår
+hvor døde {person}
+fortæl mig hvornår {person} døde

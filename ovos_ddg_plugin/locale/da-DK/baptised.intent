@@ -1,5 +1,10 @@
-hvornår blev {keyword} døbt
-hvad er {keyword}s dåbsdato
-hvornår fandt {keyword}s dåb sted
-{keyword} dåbsdato
-hvornår blev {keyword} (døbt|kristnet)
+hvornår blev {person} døbt
+hvad er {person}s dåbsdato
+hvornår fandt {person}s dåb sted
+{person}s dåbsdato
+{person}s dåb
+hvilken dato blev {person} døbt
+hvilket år blev {person} døbt
+fortæl mig hvornår {person} blev døbt
+hvor blev {person} døbt
+på hvilken dato blev {person} døbt

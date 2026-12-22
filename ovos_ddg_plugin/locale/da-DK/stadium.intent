@@ -1,7 +1,11 @@
-hvilken (stadion|arena) bruger {team}
+hvilket stadion bruger {team}
 hvor spiller {team} hjemmekampe
 {team} stadion
 hvad hedder {team} hjemmebane
 {team} hjemmestadion
 hvad er {team} stadions navn
 hvor holder {team} til
+{team}s stadion
+hvad hedder {team}s hjemmebane
+{team}s hjemmestadion
+hvad er {team}s stadions navn
