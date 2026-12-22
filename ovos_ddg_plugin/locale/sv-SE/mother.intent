@@ -1,0 +1,6 @@
+vem är {person}s (mamma|mor)
+vem var {person}s (mamma|mor)
+vem är mor till {person}
+vad heter {person}s (mamma|mor)
+vad hette {person}s (mamma|mor)
+{person}s (mamma|mor)
