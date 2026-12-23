@@ -181,6 +181,16 @@ class TestFetch(unittest.TestCase):
                 _, kwargs = mock_get.call_args
                 self.assertEqual(kwargs["params"]["kl"], expected_kl)
 
+    def test_a_chinese_language_is_not_sent_to_the_mandarin_region(self):
+        """cmn is Mandarin and asks cn-zh. hak has no region of its own."""
+        with patch("ovos_ddg_plugin.requests.get") as mock_get:
+            mock_get.return_value.json.return_value = {}
+            self.engine._fetch("test", lang="cmn")
+            self.assertEqual(mock_get.call_args.kwargs["params"]["kl"], "cn-zh")
+            mock_get.reset_mock()
+            self.assertEqual(self.engine._fetch("test", lang="hak"), {})
+            mock_get.assert_not_called()
+
 
 # ---------------------------------------------------------------------------
 # _search
