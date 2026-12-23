@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.7a3](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.7a3) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.7a2...1.1.7a3)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#62](https://github.com/OpenVoiceOS/ovos-ddg-plugin/pull/62) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: run the suite against the wheel with --import-mode=importlib [\#42](https://github.com/OpenVoiceOS/ovos-ddg-plugin/pull/42) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.7a2](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.7a2) (2026-12-15)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.7a1...1.1.7a2)
