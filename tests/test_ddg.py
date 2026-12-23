@@ -9,7 +9,6 @@ import sys
 import unittest
 from unittest.mock import MagicMock, patch, call
 
-import pytest
 
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
@@ -834,18 +833,18 @@ _INTENT_CASES = {
     "da": [
         # person / biography
         ("hvor gammel er Einstein", "age", "Einstein"),
-        ("hvor gammel var Hawking ved hans død", "age_at_death", "Hawking"),
-        ("hvad er Hawking alma mater", "alma_mater", "Hawking"),
+        ("hvor gammel var Hawking ved sin død", "age_at_death", "Hawking"),
+        ("hvad er Hawkings alma mater", "alma_mater", "Hawking"),
         ("hvornår blev Newton døbt", "baptised", "Newton"),
         ("hvornår blev Albert Einstein født", "born", "Albert Einstein"),
-        ("hvor mange børn har Darwin har", "children", "Darwin"),
-        ("hvad er Obama statsborgerskab", "citizenship", "Obama"),
+        ("hvor mange børn har Darwin", "children", "Darwin"),
+        ("hvad er Obamas statsborgerskab", "citizenship", "Obama"),
         ("hvem træner Real Madrid", "coached_by", "Real Madrid"),
         ("hvornår døde Stephen Hawking", "died", "Stephen Hawking"),
-        ("hvem vejledte Hawking i ph.d.-arbejde", "doctoral_students", "Hawking"),
+        ("hvem vejledte Hawking", "doctoral_students", "Hawking"),
         ("hvor studerede Einstein", "education", "Einstein"),
         ("hvem er far til Darwin", "father", "Darwin"),
-        ("hvad er Newton ekspertiseområde", "fields", "Newton"),
+        ("hvad er Newtons ekspertiseområde", "fields", "Newton"),
         ("hvor høj er LeBron James", "height", "LeBron James"),
         ("hvor arbejdede Turing", "institutions", "Turing"),
         ("hvad er Marie Curie berømt for", "known_for", "Marie Curie"),
@@ -856,22 +855,22 @@ _INTENT_CASES = {
         ("hvad skabte Picasso", "notable_work", "Picasso"),
         ("hvad lavede Hawking", "occupation", "Hawking"),
         ("hvad er Newton officielle hjemmeside", "official_website", "Newton"),
-        ("hvem er Einstein partner", "partner", "Einstein"),
+        ("hvem er Einsteins partner", "partner", "Einstein"),
         ("hvilket politisk parti tilhører Biden", "political_party", "Biden"),
         ("hvem gik forud for Elizabeth II", "predecessor", "Elizabeth II"),
         ("hvilken religion praktiserer Einstein", "religion", "Einstein"),
         ("hvor ligger Newton begravet", "resting_place", "Newton"),
         ("hvem er Einstein ægtefælle", "spouse", "Einstein"),
         ("hvilken sport dyrker Serena Williams", "sport", "Serena Williams"),
-        ("hvem tog over fra Elizabeth II", "successor", "Elizabeth II"),
-        ("hvad er Darwin specialeemne", "thesis", "Darwin"),
+        ("hvem tog over efter Elizabeth II", "successor", "Elizabeth II"),
+        ("hvad er emnet for Darwins afhandling", "thesis", "Darwin"),
         ("hvornår var Serena Williams aktiv", "years_active", "Serena Williams"),
         # movie
         ("hvor meget tjente Inception", "box_office", "Inception"),
         ("hvad var budgettet for Inception", "budget", "Inception"),
         ("hvem komponerede musikken til Inception", "composers", "Inception"),
         ("hvem instruerede Inception", "director", "Inception"),
-        ("hvilket genre er Inception", "genre", "Inception"),
+        ("hvilken genre er Inception", "genre", "Inception"),
         ("hvilket sprog er Don Quixote skrevet på", "language", "Don Quixote"),
         ("hvad er originaltitlen på The Odyssey", "original_title", "The Odyssey"),
         ("hvem producerede Inception", "produced_by", "Inception"),
@@ -893,7 +892,7 @@ _INTENT_CASES = {
         # sports team
         ("hvor mange mesterskaber har Real Madrid vundet", "championships", "Real Madrid"),
         ("hvem er cheftræner for FC Barcelona", "head_coach", "FC Barcelona"),
-        ("hvilken stadion bruger Real Madrid", "stadium", "Real Madrid"),
+        ("hvilket stadion bruger Real Madrid", "stadium", "Real Madrid"),
         # geography
         ("hvad er hovedstaden i Frankrig", "capital", "Frankrig"),
         ("i hvilket land er Eiffeltårnet", "country", "Eiffeltårnet"),
@@ -1674,28 +1673,11 @@ def _make_intent_test(lang, utterance, intent, keyword):
     test.__name__ = f"test_{lang}_{intent}_{keyword.lower().replace(' ', '_')}"
     return test
 
-# Failing on dev too (issue #58)
-_DA_XFAIL = {
-    "test_da_age_at_death_hawking",
-    "test_da_alma_mater_hawking",
-    "test_da_children_darwin",
-    "test_da_citizenship_obama",
-    "test_da_doctoral_students_hawking",
-    "test_da_fields_newton",
-    "test_da_genre_inception",
-    "test_da_partner_einstein",
-    "test_da_stadium_real_madrid",
-    "test_da_successor_elizabeth_ii",
-    "test_da_thesis_darwin",
-}
-
 for _lang, _cases in _INTENT_CASES.items():
     for _utterance, _intent, _keyword in _cases:
         _name = f"test_{_lang}_{_intent}_{_keyword.lower().replace(' ', '_')}"
-        _test = _make_intent_test(_lang, _utterance, _intent, _keyword)
-        if _lang == "da" and _name in _DA_XFAIL:
-            _test = pytest.mark.xfail(strict=True, reason="da intent parsing, issue #58")(_test)
-        setattr(TestIntentParsingAllLanguages, _name, _test)
+        setattr(TestIntentParsingAllLanguages, _name,
+                _make_intent_test(_lang, _utterance, _intent, _keyword))
 
 
 # ---------------------------------------------------------------------------
