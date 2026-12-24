@@ -46,7 +46,7 @@ The [region rule](answers.md#language-and-region) gives the reason.
 | `gl-ES` | 79, `gl-ES` | no key | `cando naceu Albert Einstein` |
 
 [Issue #58](https://github.com/OpenVoiceOS/ovos-ddg-plugin/issues/58) lists Danish sentences
-that match no intent or the wrong intent.
+that match no intent, match the wrong intent, or give the wrong name.
 
 ## Intents
 
