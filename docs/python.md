@@ -65,7 +65,10 @@ The [keyword retry](answers.md#the-request-and-the-keyword-retry) also applies t
 
 When DuckDuckGo sends `born` or `died` as a timestamp, the engine writes the date in a spoken form.
 [chronologia](https://github.com/TigreGotico/chronologia) writes the languages that it supports.
-[ovos-date-parser](https://github.com/OpenVoiceOS/ovos-date-parser) writes the other languages.
+[ovos-date-parser](https://github.com/OpenVoiceOS/ovos-date-parser) writes some of the other languages, such as Hebrew and Croatian.
+When neither library writes the language, the engine leaves out the `born` or `died` date
+([issue #67](https://github.com/OpenVoiceOS/ovos-ddg-plugin/issues/67)).
+Examples are `ja-JP`, `ko-KR` and `th-TH`.
 
 These are the forms that the tests expect for 8 January 1942:
 
@@ -75,7 +78,6 @@ These are the forms that the tests expect for 8 January 1942:
 | `fr-fr` | jeudi huit janvier mille neuf cent quarante-deux |
 | `de-de` | Donnerstag, achter Januar neunzehnhundertzweiundvierzig |
 | `es-es` | jueves, ocho de enero de mil novecientos cuarenta y dos |
-| `fi-fi` | torstai kahdeksas tammikuu 1942 |
 
 ---
 [← Prev](questions.md) · [Home](index.md) · [Next →](agent-tools.md)
