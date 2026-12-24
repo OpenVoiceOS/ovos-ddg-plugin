@@ -20,7 +20,10 @@ The engine asks DuckDuckGo for that name, and returns the `director` field of th
 
 The engine uses the intent files that have the same language part as your tag.
 "No key" means that `LOCALE_MAPPING` has no entry with that tag.
-The [region rule](answers.md#language-and-region) then applies.
+No DuckDuckGo region is near the language of any "no key" tag in this table.
+For these tags, the engine sends no request and gives no answer.
+This includes `eu-ES`, `gl-ES` and `kab`, which have intent files.
+The [region rule](answers.md#language-and-region) gives the reason.
 
 | Language | Intent files | `LOCALE_MAPPING` region | A sentence that matches `born` |
 | :--- | :--- | :--- | :--- |

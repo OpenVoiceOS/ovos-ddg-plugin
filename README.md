@@ -28,7 +28,7 @@ The package registers two plugins:
 uv pip install --prerelease=allow ovos-ddg-plugin
 ```
 
-Each release of the package on PyPI is a prerelease, so the flag is necessary.
+The flag is necessary because the plugin depends on prereleases of `ovos-plugin-manager` and `chronologia`.
 Install the package in the environment that runs your persona, then restart OpenVoiceOS.
 
 The PyPI package `ovos-ddg-solver-plugin` is a separate package.

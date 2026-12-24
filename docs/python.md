@@ -39,7 +39,7 @@ The list is empty when there is no answer.
 `get_infobox(query, lang=None)` returns two values:
 
 - A dictionary of the infobox fields. Each key is the label in lower case, with `_` for each space.
-- A list with the text of each related topic.
+- A list with the text of each related topic. An entry of the response with no `Text` field gives `None`.
 
 ```python
 infobox, related = engine.get_infobox("Stephen Hawking", lang="en-US")

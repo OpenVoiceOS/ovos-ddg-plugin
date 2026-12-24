@@ -94,7 +94,8 @@ These are examples that the tests check:
 | `es-CU` | `xl-es` |
 
 A tag with no near region gets no request and no answer.
-`hak` is one example.
+Examples are `hak`, `hi-IN`, `eu-ES`, `gl-ES` and `kab`.
+The last three have intent files, but the engine cannot answer in them.
 
 ---
 [Home](index.md) · [Next →](questions.md)
