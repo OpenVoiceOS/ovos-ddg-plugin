@@ -1,62 +1,95 @@
-# DuckDuckGo Plugin
+# ovos-ddg-plugin
+<!-- agent-hint
+covers: what the plugin does, install, persona configuration, one Python call, links to docs/
+source: pyproject.toml, ovos_ddg_plugin/__init__.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
+
+[![PyPI](https://img.shields.io/pypi/v/ovos-ddg-plugin)](https://pypi.org/project/ovos-ddg-plugin/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+
+This [OpenVoiceOS](https://openvoiceos.org) plugin answers factual questions with the DuckDuckGo Instant Answer API.
+It needs no API key.
+It needs an internet connection.
+It sends your question, or a name or keyword from it, to `api.duckduckgo.com`.
+
+The package registers two plugins:
+
+| Entry point | Group | Class | Use |
+| :--- | :--- | :--- | :--- |
+| `ovos-ddg-plugin` | `opm.agents.retrieval` | `DuckDuckGoRetrievalEngine` | A persona handler that answers a question |
+| `ovos-ddg-tools` | `opm.agents.toolbox` | `DuckDuckGoToolbox` | Three tools for an agent |
+
+## Install
+
+```bash
+uv pip install --prerelease=allow ovos-ddg-plugin
+```
+
+The flag is necessary because the plugin depends on prereleases of `ovos-plugin-manager` and `chronologia`.
+Install the package in the environment that runs your persona, then restart OpenVoiceOS.
+
+The PyPI package `ovos-ddg-solver-plugin` is a separate package.
+Import this plugin from `ovos_ddg_plugin`.
+
+## Configuration
+
+A persona uses the engine as a handler.
+This needs `ovos-persona` 0.8.0a1 or a later release:
+
+```bash
+uv pip install --prerelease=allow ovos-persona
+```
+
+Save this file as `~/.config/ovos_persona/duckduckgo.json`:
+
+```json
+{
+  "name": "DuckDuckGo",
+  "handlers": ["ovos-ddg-plugin"],
+  "ovos-ddg-plugin": {
+    "keyword_extractor": "ovos-rake-keyword-extractor"
+  }
+}
+```
+
+The `ovos-ddg-plugin` block is optional.
+The plugin reads one key from it:
+
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `keyword_extractor` | `ovos-rake-keyword-extractor` | The `opm.keywords` plugin that finds a keyword when a search gets no abstract |
+
+The default extractor comes with the `RAKEkeywords` package, which this plugin installs.
+The caller sets the language of each question.
+Without one, the engine reads `lang` from the OpenVoiceOS configuration, and uses `en-us` when it is not set.
+
+## Example
 
 ```python
-from ovos_ddg_solver import DuckDuckGoSolver
+from ovos_ddg_plugin import DuckDuckGoRetrievalEngine
 
-d = DuckDuckGoSolver()
-
-ans = d.spoken_answer("Quem foi Bartolomeu Dias", lang="pt")
-print(ans)
-# Bartolomeu Dias, OM, OMP foi um navegador português que ficou célebre por ter sido o primeiro europeu a navegar para além do extremo sul da África, contornando o Cabo da Boa Esperança e chegando ao Oceano Índico a partir do Atlântico, abrindo o caminho marítimo para a Índia. Dele não se conhecem os antepassados, mas mercês e armas a ele outorgadas passaram a seus descendentes. Seu irmão foi Diogo Dias, também experiente navegador. Foi o principal navegador da esquadra de Pedro Álvares Cabral em 1500. As terras do Brasil, até então desconhecidas pelos portugueses, confundiram os navegadores, que pensaram tratar-se de uma ilha, a que deram o nome de "Vera Cruz".
-
-info = d.get_infobox("Stephen Hawking", lang="pt")[0]
-from pprint import pprint
-
-pprint(info)
-# {'born': 'Quinta-feira, oito de Janeiro, mil novecentos e quarenta e dois',
-#  'died': 'Quarta-feira, catorze de Março, dois mil e dezoito',
-#  'facebook profile': 'stephenhawking',
-#  'imdb id': 'nm0370071',
-#  'instance of': {'entity-type': 'item', 'id': 'Q5', 'numeric-id': 5},
-#  'official website': 'https://hawking.org.uk',
-#  'rotten tomatoes id': 'celebrity/stephen_hawking',
-#  'wikidata aliases': ['Stephen Hawking',
-#                       'Hawking',
-#                       'Stephen William Hawking',
-#                       'S. W. Hawking'],
-#  'wikidata description': 'físico teórico, cosmólogo e autor inglês (1942–2018)',
-#  'wikidata id': 'Q17714',
-#  'wikidata label': 'Stephen Hawking',
-#  'youtube channel': 'UCPyd4mR0p8zHd8Z0HvHc0fw'}
-
-
-# chunked answer, "tell me more"
-for sentence in d.long_answer("who is Isaac Newton", lang="en"):
-    print(sentence["title"])
-    print(sentence["summary"])
-    print(sentence.get("img"))
-
-    # who is Isaac Newton
-    # Sir Isaac Newton was an English polymath active as a mathematician, physicist, astronomer, alchemist, theologian, author, and inventor.
-    # https://duckduckgo.com/i/401ff0bf4dfa0847.jpg
-
-    # who is Isaac Newton
-    # He was a key figure in the Scientific Revolution and the Enlightenment that followed.
-    # https://duckduckgo.com/i/401ff0bf4dfa0847.jpg
-
-    # who is Isaac Newton
-    # His book Philosophiæ Naturalis Principia Mathematica, first published in 1687, achieved the first great unification in physics and established classical mechanics.
-    # https://duckduckgo.com/i/401ff0bf4dfa0847.jpg
-
-    # who is Isaac Newton
-    # Newton also made seminal contributions to optics, and shares credit with German mathematician Gottfried Wilhelm Leibniz for formulating infinitesimal calculus, though he developed calculus years before Leibniz.
-    # https://duckduckgo.com/i/401ff0bf4dfa0847.jpg
-
-    # who is Isaac Newton
-    # Newton contributed to and refined the scientific method, and his work is considered the most influential in bringing forth modern science.
-    # https://duckduckgo.com/i/401ff0bf4dfa0847.jpg
-
-    # who is Isaac Newton
-    # In the Principia, Newton formulated the laws of motion and universal gravitation that formed the dominant scientific viewpoint for centuries until it was superseded by the theory of relativity.
-    # https://duckduckgo.com/i/401ff0bf4dfa0847.jpg
+engine = DuckDuckGoRetrievalEngine()
+for answer, score in engine.query("when was Stephen Hawking born", lang="en-US", k=3):
+    print(score, answer)
 ```
+
+The question matches the `born` intent.
+When DuckDuckGo returns that field, the result is one answer with the score `0.9`.
+If not, the result holds up to `k` sentences of the abstract.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [How it answers](docs/answers.md) | The path from a question to an answer, and the language rules |
+| [Questions it matches](docs/questions.md) | The infobox intents and the languages that have them |
+| [Use from Python](docs/python.md) | The three methods of the engine |
+| [Agent tools](docs/agent-tools.md) | The three tools, their arguments and the bus topics |
+| [Agent plugins reference](https://openvoiceos.github.io/beta-technical-manual/agent-plugins-reference/) | This plugin in the OVOS technical manual |
+
+## License
+
+Apache 2.0. See [LICENSE](LICENSE).
