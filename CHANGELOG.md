@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.8a3](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.8a3) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.8a2...1.1.8a3)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#69](https://github.com/OpenVoiceOS/ovos-ddg-plugin/pull/69) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.8a2](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.8a2) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.8a1...1.1.8a2)
