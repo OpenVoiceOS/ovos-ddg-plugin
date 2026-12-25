@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.8a2](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.8a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.8a1...1.1.8a2)
+
+**Merged pull requests:**
+
+- test: patch the chronologia refusal in the date fallback tests [\#70](https://github.com/OpenVoiceOS/ovos-ddg-plugin/pull/70) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.8a1](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.8a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.7a3...1.1.8a1)
