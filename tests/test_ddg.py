@@ -4,8 +4,6 @@ Unit tests for ovos-ddg-plugin.
 All network calls and OVOS config are mocked — no API key or running daemon required.
 """
 import datetime
-import subprocess
-import sys
 import unittest
 from unittest.mock import MagicMock, patch, call
 
@@ -48,45 +46,6 @@ def _infobox_payload(label: str, value) -> dict:
 # ---------------------------------------------------------------------------
 # _fetch
 # ---------------------------------------------------------------------------
-
-class TestImport(unittest.TestCase):
-
-    def test_import_does_not_load_date_parser(self):
-        # ovos_date_parser takes seconds to import; the plugin loads it only for a language that chronologia does not write.
-        out = subprocess.run(
-            [sys.executable, "-c", "import sys, ovos_ddg_plugin; print('ovos_date_parser' in sys.modules)"],
-            capture_output=True, text=True, check=True)
-        self.assertEqual(out.stdout.strip(), "False")
-
-
-class TestLazyDateParser(unittest.TestCase):
-
-    def _date_parser_loaded_after(self, payload: dict, chronologia_refuses: bool = False) -> str:
-        refusal = "patch('ovos_ddg_plugin.spoken.writes', return_value=False).start()\n" if chronologia_refuses else ""
-        code = (
-            "import sys\n"
-            "from unittest.mock import MagicMock, patch\n"
-            "from ovos_ddg_plugin import DuckDuckGoRetrievalEngine\n"
-            "e = DuckDuckGoRetrievalEngine.__new__(DuckDuckGoRetrievalEngine)\n"
-            f"e._search = MagicMock(return_value={payload!r})\n"
-            f"{refusal}"
-            "e.get_infobox('Eiffel Tower', lang='en-us')\n"
-            "print('ovos_date_parser' in sys.modules)\n")
-        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
-        return out.stdout.strip().splitlines()[-1]
-
-    def test_infobox_without_dates_does_not_load_date_parser(self):
-        payload = _infobox_payload("Height", "330 m")
-        self.assertEqual(self._date_parser_loaded_after(payload), "False")
-
-    def test_infobox_with_a_date_in_a_chronologia_language_does_not_load_date_parser(self):
-        payload = _infobox_payload("Born", {"time": "+1942-01-08T00:00:00Z"})
-        self.assertEqual(self._date_parser_loaded_after(payload), "False")
-
-    def test_infobox_with_a_date_in_a_language_chronologia_refuses_loads_date_parser(self):
-        payload = _infobox_payload("Born", {"time": "+1942-01-08T00:00:00Z"})
-        self.assertEqual(self._date_parser_loaded_after(payload, chronologia_refuses=True), "True")
-
 
 class TestFetch(unittest.TestCase):
 
@@ -279,7 +238,7 @@ class TestGetInfobox(unittest.TestCase):
         self.assertNotIn("Alma Mater", infobox)
         self.assertNotIn("alma mater", infobox)
 
-    # Expected texts are ovos-date-parser 22.0.1a9 nice_date, computed before the switch.
+    # 8 January 1942 was a Thursday, 14 March 2018 a Wednesday.
     def test_date_fields_are_spoken_dates(self):
         cases = {
             "pt-pt": ("quinta-feira, oito de janeiro de mil novecentos e quarenta e dois",
@@ -290,6 +249,10 @@ class TestGetInfobox(unittest.TestCase):
                       "mercredi quatorze mars deux mille dix-huit"),
             "es-es": ("jueves, ocho de enero de mil novecientos cuarenta y dos",
                       "miércoles, catorce de marzo de dos mil dieciocho"),
+            "fi-fi": ("torstai kahdeksas tammikuuta tuhat yhdeksänsataaneljäkymmentäkaksi",
+                      "keskiviikko neljästoista maaliskuuta kaksituhatta kahdeksantoista"),
+            "hr-hr": ("četvrtak, osmog siječnja tisuću devetsto četrdeset druge",
+                      "srijeda, četrnaestog ožujka dvije tisuće osamnaeste"),
         }
         for lang, (born, died) in cases.items():
             for label, stamp, expected in (("Born", "+1942-01-08T00:00:00Z", born),
@@ -299,17 +262,11 @@ class TestGetInfobox(unittest.TestCase):
                     infobox, _ = self.engine.get_infobox("Hawking", lang=lang)
                 self.assertEqual(infobox[label.lower()], expected, lang)
 
-    def test_date_fields_in_a_language_chronologia_refuses_are_date_parser_texts(self):
-        # The refusal is patched: the set of languages that chronologia writes grows.
-        # The expected texts are those of ovos-date-parser nice_date.
-        for label, stamp, expected in (
-                ("Born", "+1942-01-08T00:00:00Z", "torstai kahdeksas tammikuu 1942"),
-                ("Died", "+2018-03-14T00:00:00Z", "keskiviikko neljästoista maaliskuu 2018")):
-            self.engine._search = MagicMock(return_value=_infobox_payload(label, {"time": stamp}))
-            with patch("ovos_ddg_plugin.Configuration", return_value={}), \
-                    patch("ovos_ddg_plugin.spoken.writes", return_value=False):
-                infobox, _ = self.engine.get_infobox("Hawking", lang="fi-fi")
-            self.assertEqual(infobox[label.lower()], expected)
+    def test_a_date_that_chronologia_does_not_write_is_left_out(self):
+        self.engine._search = MagicMock(return_value=_infobox_payload("Born", {"time": "+1942-01-08T00:00:00Z"}))
+        with patch("ovos_ddg_plugin.Configuration", return_value={}):
+            infobox, _ = self.engine.get_infobox("Hawking", lang="ja-JP")
+        self.assertEqual(infobox, {})
 
     def test_malformed_entry_skipped_silently(self):
         # entry whose value raises on strptime (bad time string) should be skipped

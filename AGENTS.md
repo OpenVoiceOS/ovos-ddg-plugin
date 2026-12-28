@@ -31,7 +31,6 @@ The ruff step of `lint.yml` reports and does not fail the job.
 
 ## Rules that a test or a workflow enforces
 
-- An import of the package must not load `ovos_date_parser` (`TestImport`).
 - The default keyword extractor must come from a declared dependency
   (`test_default_keyword_extractor.py`).
 - The toolbox constructor must accept `config` and `bus` (`TestDuckDuckGoToolbox`).

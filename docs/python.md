@@ -63,10 +63,8 @@ The [keyword retry](answers.md#the-request-and-the-keyword-retry) also applies t
 
 ## Dates
 
-When DuckDuckGo sends `born` or `died` as a timestamp, the engine writes the date in a spoken form.
-[chronologia](https://github.com/TigreGotico/chronologia) writes the languages that it supports.
-[ovos-date-parser](https://github.com/OpenVoiceOS/ovos-date-parser) writes some of the other languages, such as Hebrew and Croatian.
-When neither library writes the language, the engine leaves out the `born` or `died` date
+When DuckDuckGo sends `born` or `died` as a timestamp, the engine writes the date in a spoken form with [chronologia](https://github.com/TigreGotico/chronologia).
+When chronologia does not write the language, the engine leaves out the `born` or `died` date
 ([issue #67](https://github.com/OpenVoiceOS/ovos-ddg-plugin/issues/67)).
 Examples are `ja-JP`, `ko-KR` and `th-TH`.
 
