@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.8a4](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.8a4) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.8a3...1.1.8a4)
+
+**Merged pull requests:**
+
+- refactor: write the infobox dates with chronologia only [\#73](https://github.com/OpenVoiceOS/ovos-ddg-plugin/pull/73) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.8a3](https://github.com/OpenVoiceOS/ovos-ddg-plugin/tree/1.1.8a3) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ddg-plugin/compare/1.1.8a2...1.1.8a3)
