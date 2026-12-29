@@ -286,6 +286,18 @@ class TestGetInfobox(unittest.TestCase):
             _, related = self.engine.get_infobox("Newton", lang="en-us")
         self.assertEqual(related, ["gravity", "optics"])
 
+    def test_related_topics_keep_grouped_text_in_order(self):
+        payload = {"RelatedTopics": [
+            {"Text": "Mercury"},
+            {"Name": "Planets", "Topics": [
+                {"Text": "Venus"}, {}, {"Text": None}, {"Topics": [{"Text": "Earth"}]},
+            ]},
+            None, {"Text": 42}, {"Text": "Mars"},
+        ]}
+        self.engine._search = MagicMock(return_value=payload)
+        _, related = self.engine.get_infobox("Planets", lang="en-us")
+        self.assertEqual(related, ["Mercury", "Venus", "Earth", "Mars"])
+
     def test_returns_empty_on_no_data(self):
         self.engine._search = MagicMock(return_value={})
         with patch("ovos_ddg_plugin.Configuration", return_value={}):
@@ -655,6 +667,16 @@ class TestDuckDuckGoToolbox(unittest.TestCase):
         tb._engine.get_infobox.return_value = ({}, [])
         tb.ddg_infobox(DDGInfoboxArgs(query="Newton", lang="de-de"))
         tb._engine.get_infobox.assert_called_once_with("Newton", lang="de-de")
+
+    def test_ddg_infobox_keeps_fields_with_an_empty_topic_group(self):
+        tb = self._make_toolbox()
+        tb._engine = _make_engine()
+        payload = _infobox_payload("Known for", "Calculus")
+        payload["RelatedTopics"] = [{"Name": "Science", "Topics": []}]
+        tb._engine._search = MagicMock(return_value=payload)
+        result = tb.ddg_infobox(DDGInfoboxArgs(query="Newton"))
+        self.assertEqual(result.infobox, {"known_for": "Calculus"})
+        self.assertEqual(result.related_topics, [])
 
     def test_ddg_infobox_returns_empty_on_no_data(self):
         tb = self._make_toolbox()

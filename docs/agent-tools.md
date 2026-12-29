@@ -32,9 +32,8 @@ print(output.result)
 
 `result` is the first answer of the engine, or an empty string.
 `url` is `null` when there is no image.
-`duckduckgo_infobox` fails when an entry of the related topics has no `Text` field
-([issue #68](https://github.com/OpenVoiceOS/ovos-ddg-plugin/issues/68)).
-For such a response, use [`get_infobox`](python.md#the-infobox).
+`duckduckgo_infobox` returns the text of related topics in response order,
+including topics inside groups. An empty group leaves the infobox intact.
 
 The classes of the arguments and the outputs are:
 

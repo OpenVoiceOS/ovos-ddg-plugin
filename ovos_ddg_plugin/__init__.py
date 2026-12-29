@@ -29,6 +29,25 @@ from pydantic import Field
 from quebra_frases import sentence_tokenize
 
 
+def _topic_texts(topics: object) -> list[str]:
+    """Keep snippets in response order, including those under topic groups."""
+    if not isinstance(topics, list):
+        return []
+    texts = []
+    pending = list(reversed(topics))
+    while pending:
+        topic = pending.pop()
+        if not isinstance(topic, dict):
+            continue
+        text = topic.get("Text")
+        if isinstance(text, str):
+            texts.append(text)
+        children = topic.get("Topics")
+        if isinstance(children, list):
+            pending.extend(reversed(children))
+    return texts
+
+
 class DuckDuckGoRetrievalEngine(RetrievalEngine):
     """Retrieval engine backed by the DuckDuckGo Instant Answers API.
 
@@ -312,7 +331,7 @@ class DuckDuckGoRetrievalEngine(RetrievalEngine):
         """
         lang = lang or Configuration().get("lang", "en-us")
         data = self._search(query, lang)
-        related_topics: List[str] = [t.get("Text") for t in data.get("RelatedTopics", [])]
+        related_topics = _topic_texts(data.get("RelatedTopics"))
         infobox: Dict[str, Any] = {}
         for entry in (data.get("Infobox") or {}).get("content", []):
             if "label" not in entry:
