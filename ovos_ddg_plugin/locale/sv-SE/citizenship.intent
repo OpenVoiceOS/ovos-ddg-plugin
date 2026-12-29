@@ -1,0 +1,5 @@
+vad är {person}s medborgarskap
+{person}s (medborgarskap|nationalitet)
+vilken nationalitet har {person}
+vilket land är {person} medborgare i
+vilket (pass|medborgarskap) har {person}

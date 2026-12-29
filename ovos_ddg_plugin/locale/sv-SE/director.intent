@@ -1,0 +1,6 @@
+vem regisserade {movie}
+vem är regissör (för|till) {movie}
+{movie}s regissör
+{movie} regissör
+vem gjorde filmen {movie}
+vem har regisserat {movie}
