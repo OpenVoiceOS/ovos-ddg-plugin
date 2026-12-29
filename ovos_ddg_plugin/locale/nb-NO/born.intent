@@ -1,0 +1,10 @@
+når ble {person} født
+når er {person} født
+når har {person} bursdag
+hva er {person}s fødselsdato
+{person}s (fødselsdato|bursdag|fødested)
+(hvilket|i hvilket) år ble {person} født
+hvor ble {person} født
+hvor er {person} født
+i hvilken (by|land) ble {person} født
+fortell meg når {person} ble født

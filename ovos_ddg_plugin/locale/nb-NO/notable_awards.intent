@@ -1,0 +1,5 @@
+hvilke priser (vant|fikk) {person}
+hvilke utmerkelser fikk {person}
+{person}s (priser|utmerkelser)
+har {person} vunnet noen priser
+har {person} vunnet (nobelprisen|en oscar|en pris)

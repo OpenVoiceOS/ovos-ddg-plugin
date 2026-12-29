@@ -1,0 +1,6 @@
+hvem var {person}s doktorgradsstudenter
+hvem veiledet {person}
+hvem studerte under {person}
+hvem tok doktorgrad under {person}
+{person}s (doktorgradsstudenter|stipendiater)
+hvilke forskere ble veiledet av {person}
